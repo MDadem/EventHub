@@ -1,0 +1,51 @@
+<div class="container py-4">
+  <h2 class="mb-3">Liste des événements</h2>
+
+  <!-- Barre de recherche -->
+  <input 
+    type="text" 
+    class="form-control mb-4" 
+    placeholder="Rechercher par titre ou lieu..."
+    [(ngModel)]="searchTerm"
+    aria-label="Search events">
+
+  <!-- Liste des événements filtrés avec la pipe personnalisée -->
+  <div class="row g-3">
+    <div class="col-md-4" *ngFor="let event of events | contains:searchTerm">
+      <div class="card h-100 shadow-sm" appHighlight>
+        <img 
+          [src]="event.imageUrl"
+          class="card-img-top img-fluid"
+          style="height: 200px; object-fit: cover;"
+          [alt]="event.titre | uppercase">
+
+        <div class="card-body">
+          <!-- Titre en majuscules -->
+          <h5 class="card-title" appHighlight>{{ event.titre | uppercase }}</h5>
+
+          <!-- Date formatée -->
+          <p class="text-muted"><strong>Date:</strong> {{ event.date | date:'mediumDate' }}</p>
+
+          <!-- Lieu -->
+          <p><strong>Lieu:</strong> {{ event.lieu }}</p>
+
+          <!-- Prix formaté en dinars tunisiens avec 2 décimales -->
+          <p class="fw-bold"><strong>Prix:</strong> {{ event.prix | currency:'TND':'symbol':'1.2-2' }}</p>
+
+          <!-- Nombre de places -->
+          <p><strong>Places disponibles:</strong> {{ event.nbrplaces }}</p>
+
+          <!-- Bouton Like -->
+          <button 
+            class="btn btn-sm btn-primary" 
+            (click)="likeEvent(event)" 
+            [disabled]="isEventExpired(event)">
+            👍 Like
+          </button>
+          <span class="ms-2">{{ event.nbrLike }} likes</span>
+          <a [routerLink]="['./',event.id]">See details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
